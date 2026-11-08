@@ -23,7 +23,7 @@ export const siteConfig = {
     location: "Dar es Salaam, Tanzania",
     availability: "Available for new projects",
     phone: "0616421613",
-    whatsapp: "255616421613",
+    whatsapp: "255710491613",
   },
   contactPage: {
     title: "Contact us",
