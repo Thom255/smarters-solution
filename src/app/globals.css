@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+
+  /* Brand — electric indigo */
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+  --color-brand-950: #1e1b4b;
+
+  /* Accent — cyan */
+  --color-accent-200: #a5f3fc;
+  --color-accent-300: #67e8f9;
+  --color-accent-400: #22d3ee;
+  --color-accent-500: #06b6d4;
+  --color-accent-600: #0891b2;
+
+  /* Ink — deep navy neutrals */
+  --color-ink-50: #f5f7fb;
+  --color-ink-100: #eaeef6;
+  --color-ink-200: #d3dbe9;
+  --color-ink-300: #aab6cd;
+  --color-ink-400: #74839f;
+  --color-ink-500: #4d5b78;
+  --color-ink-600: #36425d;
+  --color-ink-700: #253047;
+  --color-ink-800: #171f34;
+  --color-ink-900: #0b1226;
+  --color-ink-950: #060a18;
+
+  /* Shape */
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  /* Elevation */
+  --shadow-soft: 0 1px 2px rgb(6 10 24 / 0.04), 0 8px 24px -14px rgb(6 10 24 / 0.16);
+  --shadow-card: 0 1px 2px rgb(6 10 24 / 0.05), 0 24px 48px -28px rgb(6 10 24 / 0.28);
+  --shadow-glow: 0 24px 60px -24px rgb(79 70 229 / 0.5);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 0.8s var(--ease-out-soft) both;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 7s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-base text-ink-600 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-semibold text-ink-950;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 3px;
+  }
+}
+
+/* Brand gradient text used for emphasis in headings. */
+.text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-brand-600) 0%,
+    var(--color-brand-400) 45%,
+    var(--color-accent-500) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Brand gradient text tuned for dark surfaces. */
+.text-gradient-light {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-brand-300) 0%,
+    var(--color-accent-300) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle blueprint grid for hero and section backgrounds. */
+.bg-grid {
+  background-image: linear-gradient(
+      to right,
+      rgb(11 18 38 / 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(11 18 38 / 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Blueprint grid that reads on dark surfaces. */
+.bg-grid-invert {
+  background-image: linear-gradient(
+      to right,
+      rgb(255 255 255 / 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.mask-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

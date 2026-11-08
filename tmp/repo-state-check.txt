@@ -1,0 +1,4 @@
+repo_id=$(git rev-parse --show-toplevel 2>/dev/null || echo none)
+staged=$(git ls-files --stage | wc -l)
+disk_src_files=$(find src -type f 2>/dev/null | wc -l)
+echo "repo_top=$repo_id staged=$staged disk_src_files=$disk_src_files"
