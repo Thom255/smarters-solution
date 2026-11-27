@@ -4,24 +4,30 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const base =
-  "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-300 ease-out-soft disabled:pointer-events-none disabled:opacity-60";
+  "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-all duration-300 ease-out disabled:pointer-events-none disabled:opacity-60 cursor-pointer";
 
 const variants = {
   primary:
-    "bg-gradient-to-r from-brand-600 via-brand-500 to-brand-600 bg-[length:200%_100%] text-white shadow-glow hover:-translate-y-0.5 hover:bg-[position:100%_0]",
+    "bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 text-slate-950 shadow-gold hover:-translate-y-0.5 hover:from-gold-300 hover:to-amber-400 hover:shadow-[0_16px_36px_-6px_rgba(245,158,11,0.55)]",
+  gold:
+    "bg-gradient-to-r from-gold-400 via-gold-500 to-amber-500 text-slate-950 shadow-gold hover:-translate-y-0.5 hover:from-gold-300 hover:to-amber-400 hover:shadow-[0_16px_36px_-6px_rgba(245,158,11,0.55)]",
+  royal:
+    "bg-gradient-to-r from-brand-600 via-blue-600 to-blue-700 text-white shadow-glow hover:-translate-y-0.5 hover:from-brand-500 hover:to-blue-600",
   secondary:
-    "border border-ink-200 bg-white text-ink-900 shadow-soft hover:-translate-y-0.5 hover:border-brand-300 hover:text-brand-700",
-  dark: "bg-ink-950 text-white hover:-translate-y-0.5 hover:bg-ink-800",
-  ghost: "text-ink-600 hover:bg-ink-100 hover:text-ink-950",
+    "border border-slate-200 bg-white text-navy-900 shadow-soft hover:-translate-y-0.5 hover:border-gold-400 hover:text-navy-950",
+  dark:
+    "bg-navy-900 text-white border border-white/10 hover:-translate-y-0.5 hover:bg-navy-800",
+  ghost:
+    "text-slate-600 hover:bg-slate-100 hover:text-navy-950",
   outlineLight:
-    "border border-white/25 text-white hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/10",
+    "border border-white/30 bg-white/5 backdrop-blur-sm text-white hover:-translate-y-0.5 hover:border-gold-400/80 hover:bg-white/15 hover:text-white",
 } as const;
 
 const sizes = {
-  sm: "h-9 px-4 text-sm",
   xs: "h-8 px-3 text-xs",
-  md: "h-12 px-6 text-sm",
-  lg: "h-14 px-7 text-base",
+  sm: "h-9 px-4.5 text-xs sm:text-sm",
+  md: "h-11 px-6 text-sm",
+  lg: "h-13 px-7 text-sm sm:text-base",
 } as const;
 
 type BaseProps = {

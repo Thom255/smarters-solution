@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, Send, X } from "lucide-react";
 
 import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
@@ -13,9 +13,28 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("/");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      
+      const sections = ["contact", "careers", "work", "services", "about"];
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 200 && rect.bottom >= 200) {
+            setActiveHash(`/#${section}`);
+            return;
+          }
+        }
+      }
+      if (window.scrollY < 200) {
+        setActiveHash("/");
+      }
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -48,40 +67,60 @@ export function SiteHeader() {
       className={cn(
         "sticky top-0 z-50 transition-all duration-300",
         scrolled || open
-          ? "border-b border-ink-100 bg-white/85 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent",
+          ? "border-b border-white/10 bg-navy-950/90 shadow-2xl backdrop-blur-xl"
+          : "border-b border-white/5 bg-navy-950/80 backdrop-blur-md",
       )}
     >
       <Container className="flex h-20 items-center justify-between gap-6">
         <Link
           href="/"
           aria-label={`${siteConfig.name} home`}
-          className="rounded-lg"
+          className="rounded-lg transition-transform hover:opacity-95"
           onClick={closeMenu}
         >
-          <Logo />
+          <Logo tone="dark" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {siteConfig.nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-full px-4 py-2 text-sm font-medium text-ink-600 transition-colors hover:bg-ink-50 hover:text-ink-950"
-            >
-              {item.label}
-            </Link>
-          ))}
+        {/* Desktop Navigation */}
+        <nav aria-label="Main" className="hidden items-center gap-1.5 lg:flex">
+          {siteConfig.nav.map((item) => {
+            const isActive =
+              item.href === activeHash ||
+              (item.href === "/" && activeHash === "/");
+
+            const hasDropdown =
+              item.label === "About Us" || item.label === "Our Services";
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "group relative inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200",
+                  isActive
+                    ? "bg-gold-500/15 font-semibold text-gold-400 ring-1 ring-gold-400/30"
+                    : "text-slate-200 hover:bg-white/5 hover:text-white",
+                )}
+              >
+                <span>{item.label}</span>
+                {hasDropdown && (
+                  <ChevronDown className="size-3.5 opacity-60 transition-transform group-hover:translate-y-0.5 group-hover:opacity-100" />
+                )}
+              </Link>
+            );
+          })}
         </nav>
 
+        {/* Action Button & Mobile Toggle */}
         <div className="flex items-center gap-3">
           <Button
             href={siteConfig.cta.href}
+            variant="gold"
             size="sm"
             className="hidden sm:inline-flex"
           >
-            {siteConfig.cta.label}
-            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            <span>{siteConfig.cta.label}</span>
+            <Send className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
           </Button>
 
           <button
@@ -90,43 +129,61 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-navigation"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-ink-200 bg-white/80 text-ink-800 transition-colors hover:border-brand-300 hover:text-brand-600 lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-gold-400/50 hover:bg-white/10 hover:text-white lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
-      </Container>        <div
+      </Container>
+
+      {/* Mobile Navigation Drawer */}
+      <div
         id="mobile-navigation"
         className={cn(
-          "overflow-hidden border-t border-ink-100 bg-white/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 ease-out-soft lg:hidden",
+          "overflow-hidden border-t border-white/10 bg-navy-950/98 backdrop-blur-2xl transition-[max-height,opacity] duration-300 ease-out-soft lg:hidden",
           open
-            ? "max-h-96 border-t opacity-100"
+            ? "max-h-[30rem] opacity-100"
             : "pointer-events-none max-h-0 opacity-0",
         )}
       >
-        <Container className="flex flex-col gap-1 py-4">
+        <Container className="flex flex-col gap-1.5 py-5">
           {siteConfig.nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={closeMenu}
-              className="rounded-xl px-3 py-3 text-base font-medium text-ink-700 transition-colors hover:bg-ink-50 hover:text-ink-950"
+              className={cn(
+                "flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors",
+                item.href === activeHash
+                  ? "bg-gold-500/15 font-semibold text-gold-400 ring-1 ring-gold-400/20"
+                  : "text-slate-200 hover:bg-white/5 hover:text-white",
+              )}
             >
-              {item.label}
+              <span>{item.label}</span>
+              {(item.label === "About Us" || item.label === "Our Services") && (
+                <ChevronDown className="size-4 opacity-50" />
+              )}
             </Link>
           ))}
 
-          <div className="my-2 border-t border-ink-100" />
+          <div className="my-2 border-t border-white/10" />
 
           <Button
             href={siteConfig.cta.href}
-            size="sm"
-            className="w-full sm:hidden"
+            variant="gold"
+            size="md"
+            className="w-full"
             onClick={closeMenu}
           >
-            {siteConfig.cta.label}
-            <ArrowRight className="size-4" />
+            <span>{siteConfig.cta.label}</span>
+            <Send className="size-4" />
           </Button>
+
+          <div className="mt-3 flex items-center justify-center gap-4 text-xs text-slate-400">
+            <span>{siteConfig.contact.phone}</span>
+            <span>•</span>
+            <span>{siteConfig.contact.location}</span>
+          </div>
         </Container>
       </div>
     </header>

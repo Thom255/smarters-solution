@@ -75,8 +75,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
-  colorScheme: "light",
+  themeColor: "#0B192C",
+  colorScheme: "dark light",
 };
 
 // Smooth scrolling with reduced-motion respect is handled in globals.css

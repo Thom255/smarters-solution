@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
+import { ArrowRight, Mail, MapPin, MessageSquare, Phone, Sparkles } from "lucide-react";
+
 import { Container } from "@/components/ui/container";
+import { DarEsSalaamMap } from "@/components/ui/dar-es-salaam-map";
 import { Section } from "@/components/ui/section";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { Badge } from "@/components/ui/badge";
-import {
-  MapPin,
-  Mail,
-  Phone,
-  ArrowRight,
-} from "lucide-react";
 import { siteConfig } from "@/config/site";
-import {
-  type InquiryResult,
-  type InquiryFieldErrors,
-} from "./actions";
+import { type InquiryResult, type InquiryFieldErrors } from "./actions";
 import { ContactFormClient } from "./contact-form-client";
 
 export const metadata: Metadata = {
@@ -77,18 +69,18 @@ export default function ContactPage({
   const state: InquiryResult = forwardedState ?? { status: "loading" };
 
   let heading: React.ReactNode = siteConfig.contactPage.title;
-  let subtitle: React.ReactNode | undefined;
+  let subtitle: React.ReactNode | undefined = siteConfig.contactPage.description;
   let reference: string | undefined;
   let isSubmitting = false;
 
   if (isLoading(state)) {
     heading = siteConfig.contactPage.title;
-    subtitle = "Sending your enquiry…";
+    subtitle = "Sending your inquiry…";
     isSubmitting = true;
   } else if (isOk(state)) {
-    heading = "Thanks — we have your project enquiry";
+    heading = "Thank You — Inquiry Received";
     subtitle =
-      "We review every message and come back within one business day. If your project is urgent, copy the reference number below and mention it when you follow up.";
+      "We review every message and follow up within one business day. If your project is urgent, please mention your reference number when calling.";
     reference = state.reference;
   } else if (isError(state)) {
     heading = "Something went wrong";
@@ -108,130 +100,123 @@ export default function ContactPage({
 
   return (
     <>
-      <Section
-        spacing="compact"
-        className="border-b border-ink-100 bg-ink-50/60"
-      >
-        <Container>
-          <div className="mx-auto max-w-6xl lg:max-w-none">
-            <Badge tone="dark" dot>
-              Contact us
-            </Badge>
-            <SectionHeading
-              title={heading}
-              description={subtitle}
-              align="center"
-              tone="light"
-              className="mt-5"
-            />
-            {reference && (
-              <p className="mt-4 text-sm text-ink-500">
-                Reference:{" "}
-                <span className="font-mono text-brand-600">{reference}</span>
-              </p>
-            )}
-          </div>
-        </Container>
-      </Section>
+      {/* Premium Navy Hero Header */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-navy-950 via-navy-900 to-[#0b1728] py-16 text-white sm:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-grid-invert opacity-25"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-blue-600/15 blur-[140px]"
+        />
 
-      <Section spacing="default">
+        <Container className="relative text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1 text-xs font-semibold tracking-wider uppercase text-gold-300">
+            <Sparkles className="size-3 text-gold-400" />
+            <span>Connect with Us</span>
+          </div>
+
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            {heading}
+          </h1>
+
+          {subtitle && (
+            <p className="mt-4 mx-auto max-w-2xl text-base text-slate-300 sm:text-lg">
+              {subtitle}
+            </p>
+          )}
+
+          {reference && (
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/15 px-4 py-2 text-sm text-gold-300">
+              <span>Your Reference Code:</span>
+              <span className="font-mono font-bold text-white">{reference}</span>
+            </div>
+          )}
+        </Container>
+      </section>
+
+      {/* Main Content Form & Contact Info */}
+      <Section spacing="default" className="bg-slate-50/70 py-16 sm:py-24">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+            {/* Left Contact Information */}
             <div className="space-y-6">
               <div>
-                <h2 className="text-xl tracking-[-0.02em] sm:text-2xl">
-                  Get in touch
+                <h2 className="text-2xl font-bold text-navy-950">
+                  Our Office &amp; Details
                 </h2>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-500 sm:max-w-md sm:text-base">
-                  Tell us what you are building and which service you are
-                  interested in. We will reply with a short next step, not a
-                  generic form confirmation.
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Reach out directly by phone, email, or WhatsApp, or submit your project
+                  scope through the secure inquiry form.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-ink-100 bg-white p-4 sm:p-6 shadow-soft">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-800 sm:text-sm">
-                  Email
-                </h3>
+              <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-soft sm:p-6">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Direct Email
+                </p>
                 <a
-                  href={mailtoSubject("Project enquiry — Smarter Solution")}
-                  className="mt-2 inline-flex items-center gap-2.5 rounded-xl border border-ink-100 bg-white px-3.5 py-2.5 text-sm text-ink-800 transition-colors hover:border-brand-200 hover:text-brand-700 hover:bg-brand-50/60"
+                  href={mailtoSubject("Project inquiry — Smarters Solution")}
+                  className="mt-2 inline-flex items-center gap-3 text-base font-bold text-navy-950 transition-colors hover:text-brand-600"
                 >
-                  <Mail className="size-4 text-brand-500" />
-                  {siteConfig.contact.email}
-                  <ArrowRight className="ml-auto size-4 text-brand-400" />
+                  <Mail className="size-5 text-gold-500" />
+                  <span>{siteConfig.contact.email}</span>
                 </a>
               </div>
 
               {siteConfig.contact.phone && (
-                <div className="rounded-2xl border border-ink-100 bg-white p-4 sm:p-6 shadow-soft">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-800 sm:text-sm">
-                    Phone
-                  </h3>
+                <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-soft sm:p-6">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    Phone Support
+                  </p>
                   <a
-                    href={`tel:${sanitisePhoneNumber(
-                      siteConfig.contact.phone,
-                    )}`}
-                    className="mt-2 inline-flex items-center gap-2.5 rounded-xl border border-ink-100 bg-white px-3.5 py-2.5 text-sm text-ink-800 transition-colors hover:border-brand-200 hover:text-brand-700 hover:bg-brand-50/60"
+                    href={`tel:${sanitisePhoneNumber(siteConfig.contact.phone)}`}
+                    className="mt-2 inline-flex items-center gap-3 text-base font-bold text-navy-950 transition-colors hover:text-brand-600"
                   >
-                    <Phone className="size-4 text-brand-500" />
-                    {siteConfig.contact.phone}
+                    <Phone className="size-5 text-gold-500" />
+                    <span>{siteConfig.contact.phone}</span>
                   </a>
                 </div>
               )}
 
               {siteConfig.contact.whatsapp && (
-                <div className="rounded-2xl border border-ink-100 bg-white p-4 sm:p-6 shadow-soft">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-800 sm:text-sm">
-                    WhatsApp
-                  </h3>
+                <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-soft sm:p-6">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    WhatsApp Chat
+                  </p>
                   <a
-                    href={`https://wa.me/${sanitisePhoneNumber(
-                      siteConfig.contact.whatsapp,
-                    )}`}
+                    href={`https://wa.me/${sanitisePhoneNumber(siteConfig.contact.whatsapp)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-2.5 rounded-xl border border-ink-100 bg-white px-3.5 py-2.5 text-sm text-ink-800 transition-colors hover:border-brand-200 hover:text-brand-700 hover:bg-brand-50/60"
+                    className="mt-2 inline-flex items-center gap-3 text-base font-bold text-navy-950 transition-colors hover:text-brand-600"
                   >
-                    <svg
-                      className="size-4 shrink-0 text-green-500"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M17.472 13.422a14.972 14.972 0 0 0 1.846-3.874c-.224-.916-.89-1.966-2.054-2.996C12.774 6.21 9.938 4.05 6.5 4.05c-3.438 0-6.285 2.16-7.354 5.116a15.092 15.092 0 0 0-2.054 2.996c-.224.916.03 1.952 1.28 2.824a14.932 14.932 0 0 0 4.47 1.289c1.184.07 2.275.38 3.212 1.043 1.487 1.044 2.348 2.689 2.348 4.307 0 1.618-.86 3.263-2.348 4.307a14.978 14.978 0 0 0 3.212 1.043c2.02.48 3.11 1.79 3.334 2.972a14.93 14.93 0 0 0 1.846 3.874c.08.34.12.69.12 1.05 0 .36-.04.71-.12 1.05a14.94 14.94 0 0 0-1.846 3.874c-.224.916-.89 1.966-2.054 2.996-2.14 1.96-4.987 3.913-7.426 3.913-3.438 0-6.285-2.16-7.354-5.116a15.092 15.092 0 0 0-2.054-2.996c-.224-.916.03-1.952 1.28-2.824a14.932 14.932 0 0 0 4.47-1.289c1.184-.07 2.275-.38 3.212-1.043 1.487-1.044 2.348-2.689 2.348-4.307 0-1.618-.86-3.263-2.348-4.307a14.925 14.925 0 0 0-3.212-1.043c-2.02-.48-3.11-1.79-3.334-2.972a14.94 14.94 0 0 0-.846-3.874c-.08-.34-.12-.69-.12-1.05 0-.36.04-.71.12-1.05Z" />
-                    </svg>
-                    {siteConfig.contact.whatsapp}
+                    <MessageSquare className="size-5 text-emerald-500" />
+                    <span>+{siteConfig.contact.whatsapp}</span>
                   </a>
                 </div>
               )}
 
-              <div className="rounded-2xl border border-ink-100 bg-white p-4 sm:p-6 shadow-soft">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-800 sm:text-sm">
-                  Location
-                </h3>
-                <p className="mt-2 flex items-start gap-2.5 text-sm leading-relaxed text-ink-500">
-                  <MapPin
-                    className="mt-0.5 size-4 shrink-0 text-brand-500"
-                    aria-hidden="true"
-                  />
-                  <span>{siteConfig.contact.location}</span>
-                </p>
+              {/* Real Workplace Environment Photo */}
+              <div className="relative aspect-[16/8] overflow-hidden rounded-3xl border border-slate-200/80 bg-navy-950 shadow-soft">
+                <img
+                  src="/images/contact-office.jpg"
+                  alt="Modern corporate office and technology consulting environment at Smarters Solution"
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/20 to-transparent pointer-events-none" />
+                <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-xl bg-navy-900/90 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md border border-white/10">
+                  <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Dar es Salaam Engineering &amp; Client Center</span>
+                </div>
               </div>
 
-              <div className="rounded-2xl border border-ink-100 bg-white p-4 sm:p-6 shadow-soft">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-ink-800 sm:text-sm">
-                  Business enquiry
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-500">
-                  The quickest way to start is to send a short project enquiry
-                  through the form. If you have an urgent need, mention the
-                  timeline in the message and we will prioritise the reply.
-                </p>
-              </div>
+              <DarEsSalaamMap />
             </div>
 
-            <div className="rounded-3xl border border-ink-100 bg-white p-5 sm:p-6 shadow-soft sm:p-8">
+            {/* Right Contact Form Card */}
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-card sm:p-8">
               {(showIdleForm || showValidationForm) && (
                 <ContactFormClient
                   initialState={state}

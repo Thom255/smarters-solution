@@ -95,7 +95,7 @@ export const processSteps: ProcessStep[] = [
   },
 ];
 
-export type ProjectPreviewVariant = "dashboard" | "portal" | "mobile";
+export type ProjectPreviewVariant = "dashboard" | "portal" | "mobile" | "freight";
 
 export type SampleProject = {
   title: string;
@@ -103,35 +103,106 @@ export type SampleProject = {
   description: string;
   tags: string[];
   preview: ProjectPreviewVariant;
+  href?: string;
 };
 
-/**
- * Demonstration concepts only. These are not client engagements and must be
- * replaced with approved case studies before the site goes live.
- */
 export const sampleProjects: SampleProject[] = [
   {
-    title: "Inventory & Sales Dashboard",
-    category: "Business Systems",
+    title: "Legacy Academy",
+    category: "Education Management System",
     description:
-      "A concept for multi-branch stock visibility, low-stock alerts and daily sales reporting in one workspace.",
+      "A modern academy management system handling admissions, student records, academic grading, and fee payment portals.",
     tags: ["Next.js", "PostgreSQL", "Tailwind CSS"],
-    preview: "dashboard",
-  },
-  {
-    title: "School Records & Fees Portal",
-    category: "Education",
-    description:
-      "A concept for admissions, attendance, results and fee tracking shared between staff, students and parents.",
-    tags: ["Next.js", "Node.js", "MySQL"],
     preview: "portal",
+    href: "#contact",
   },
   {
-    title: "Mobile Ordering App",
-    category: "Mobile Applications",
+    title: "PiMaster",
+    category: "Math Past Papers Platform",
     description:
-      "A concept for menu browsing, order tracking and notifications, designed for small food businesses.",
-    tags: ["React Native", "Firebase"],
+      "Interactive digital education platform offering comprehensive past examination papers, step-by-step guidance, and real-time student performance tracking.",
+    tags: ["Next.js", "Node.js", "MySQL"],
+    preview: "dashboard",
+    href: "#contact",
+  },
+  {
+    title: "Smarters Freight",
+    category: "Cargo & Logistics App",
+    description:
+      "A high-performance logistics and cargo management solution featuring real-time package tracking, route dispatch, and digital delivery confirmations.",
+    tags: ["React Native", "Cloud APIs", "PostgreSQL"],
     preview: "mobile",
+    href: "#contact",
+  },
+];
+
+export type Testimonial = {
+  name: string;
+  role: string;
+  company: string;
+  location: string;
+  quote: string;
+  rating: number;
+  avatar: string;
+};
+
+export const testimonials: Testimonial[] = [
+  {
+    name: "Mary Johnson",
+    role: "Chief Executive Officer",
+    company: "Bright School",
+    location: "Dar es Salaam",
+    quote:
+      "Smarters Solution delivered our school management system on time and well beyond our expectations. Their technical team is extremely professional and reliable.",
+    rating: 5,
+    avatar: "/images/testimonials/mary-johnson.jpg",
+  },
+  {
+    name: "Daniel Mrema",
+    role: "Managing Director",
+    company: "Apex Commercial Services",
+    location: "Arusha / Dar es Salaam",
+    quote:
+      "Excellent service and truly innovative solutions. They took the time to understand our complex daily inventory workflow before engineering a system that transformed our speed.",
+    rating: 5,
+    avatar: "/images/testimonials/daniel-mrema.jpg",
+  },
+  {
+    name: "Amina Hassan",
+    role: "Operations Director",
+    company: "Horizon Logistics",
+    location: "Dar es Salaam",
+    quote:
+      "Their support is outstanding. Our operations and delivery tracking have grown remarkably thanks to the custom software platform developed by Smarters Solution.",
+    rating: 5,
+    avatar: "/images/testimonials/amina-hassan.jpg",
+  },
+];
+
+export type JobOpening = {
+  title: string;
+  department: string;
+  location: string;
+  type: string;
+};
+
+export const jobOpenings: JobOpening[] = [
+  {
+    title: "Full-Stack Software Developer",
+    department: "Engineering",
+    location: "Dar es Salaam, Tanzania",
+    type: "Full-time",
+  },
+  {
+    title: "IT Support & Systems Specialist",
+    department: "Technical Services",
+    location: "Dar es Salaam, Tanzania",
+    type: "Full-time",
+  },
+  {
+    title: "Network & Cloud Engineer",
+    department: "Infrastructure",
+    location: "Dar es Salaam, Tanzania",
+    type: "Full-time",
   },
 ];

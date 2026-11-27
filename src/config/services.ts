@@ -9,6 +9,11 @@ import {
   ShoppingBag,
   Smartphone,
   Stethoscope,
+  ShieldCheck,
+  Cloud,
+  Cpu,
+  Zap,
+  Headphones,
   type LucideIcon,
 } from "lucide-react";
 
@@ -19,9 +24,94 @@ export type Service = {
   summary: string;
   capabilities: string[];
   icon: LucideIcon;
+  image?: string;
 };
 
 export const services: Service[] = [
+  {
+    slug: "software-development",
+    title: "Software Development",
+    shortTitle: "Software Dev",
+    summary:
+      "Build powerful and scalable applications tailored to your business needs, from web platforms to enterprise systems.",
+    capabilities: [
+      "Custom web and cloud software",
+      "Scalable backend architecture",
+      "Robust API integration",
+    ],
+    icon: Code2,
+    image: "/images/services/software-development.jpg",
+  },
+  {
+    slug: "it-consulting",
+    title: "IT Consulting",
+    shortTitle: "IT Consulting",
+    summary:
+      "Get expert advice and strategic technology solutions to optimize operations, reduce costs, and scale efficiently.",
+    capabilities: [
+      "Strategic IT roadmaps",
+      "Technology stack evaluation",
+      "Digital workflow optimization",
+    ],
+    icon: Cpu,
+    image: "/images/services/it-consulting.jpg",
+  },
+  {
+    slug: "cybersecurity",
+    title: "Cybersecurity",
+    shortTitle: "Cybersecurity",
+    summary:
+      "Protect your business, data, and digital assets with advanced security solutions, monitoring, and threat prevention.",
+    capabilities: [
+      "Vulnerability assessment & audits",
+      "Data protection & encryption",
+      "Security compliance & monitoring",
+    ],
+    icon: ShieldCheck,
+    image: "/images/services/cybersecurity.jpg",
+  },
+  {
+    slug: "cloud-solutions",
+    title: "Cloud Solutions",
+    shortTitle: "Cloud Solutions",
+    summary:
+      "Scale your business with reliable cloud services, secure cloud storage, seamless migration, and server management.",
+    capabilities: [
+      "Cloud migration & hosting",
+      "Automated backups & disaster recovery",
+      "High-availability server infrastructure",
+    ],
+    icon: Cloud,
+    image: "/images/services/cloud-solutions.jpg",
+  },
+  {
+    slug: "it-support-maintenance",
+    title: "IT Support & Maintenance",
+    shortTitle: "IT Support",
+    summary:
+      "Keep your systems running smoothly 24/7 with dedicated technical assistance, updates, and rapid troubleshooting.",
+    capabilities: [
+      "Proactive system maintenance",
+      "24/7 technical monitoring",
+      "Hardware and software support",
+    ],
+    icon: Headphones,
+    image: "/images/services/it-support.jpg",
+  },
+  {
+    slug: "digital-transformation",
+    title: "Digital Transformation",
+    shortTitle: "Transformation",
+    summary:
+      "Embrace modern innovation and transform your business processes to thrive in today's rapidly changing digital era.",
+    capabilities: [
+      "Paperless business workflows",
+      "Automated operations & analytics",
+      "Enterprise digital tools adoption",
+    ],
+    icon: Zap,
+    image: "/images/services/digital-transformation.jpg",
+  },
   {
     slug: "website-development",
     title: "Website Development",
@@ -154,21 +244,15 @@ export const services: Service[] = [
   },
 ];
 
-/** Services highlighted on the homepage, in display order. */
-const homepageServiceSlugs = [
-  "website-development",
-  "mobile-application-development",
-  "custom-software-development",
-  "business-management-systems",
-  "ecommerce-development",
-  "api-development-and-integration",
-  "school-management-systems",
-  "inventory-management-systems",
-] as const;
+/** 6 primary featured services as displayed in reference design */
+export const primaryServices: Service[] = [
+  services[0], // software-development
+  services[1], // it-consulting
+  services[2], // cybersecurity
+  services[3], // cloud-solutions
+  services[4], // it-support-maintenance
+  services[5], // digital-transformation
+];
 
-export const homepageServices: Service[] = homepageServiceSlugs.flatMap(
-  (slug) => {
-    const service = services.find((item) => item.slug === slug);
-    return service ? [service] : [];
-  },
-);
+/** Services highlighted on the homepage, in display order. */
+export const homepageServices: Service[] = primaryServices;

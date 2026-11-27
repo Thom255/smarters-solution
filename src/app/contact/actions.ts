@@ -36,15 +36,10 @@ const contactEmail = publicContactEmail();
 function internalNotificationRecipient(): string {
   const candidate =
     process.env.CONTACT_INQUIRY_INTERNAL_NOTIFICATION_EMAIL ??
-    process.env.CONTACT_INTERNAL_NOTIFICATION_EMAIL;
+    process.env.CONTACT_INTERNAL_NOTIFICATION_EMAIL ??
+    siteConfig.contact.email;
 
-  if (!candidate || !candidate.trim()) {
-    throw new Error(
-      'Missing server-side configuration: CONTACT_INQUIRY_INTERNAL_NOTIFICATION_EMAIL or CONTACT_INTERNAL_NOTIFICATION_EMAIL',
-    );
-  }
-
-  return candidate.trim();
+  return candidate ? candidate.trim() : "info@smartersolution.com";
 }
 
 /**

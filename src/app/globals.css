@@ -7,47 +7,60 @@
   --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui,
     sans-serif;
 
-  /* Brand — electric indigo */
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-300: #a5b4fc;
-  --color-brand-400: #818cf8;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
-  --color-brand-950: #1e1b4b;
+  /* Brand — Royal & Tech Blue */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-brand-950: #172554;
 
-  /* Accent — cyan */
-  --color-accent-200: #a5f3fc;
-  --color-accent-300: #67e8f9;
-  --color-accent-400: #22d3ee;
-  --color-accent-500: #06b6d4;
-  --color-accent-600: #0891b2;
+  /* Gold / Vibrant Yellow */
+  --color-gold-50: #fffbeb;
+  --color-gold-100: #fef3c7;
+  --color-gold-200: #fde68a;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-700: #b45309;
+  --color-gold-800: #92400e;
+  --color-gold-900: #78350f;
 
-  /* Ink — deep navy neutrals */
-  --color-ink-50: #f5f7fb;
-  --color-ink-100: #eaeef6;
-  --color-ink-200: #d3dbe9;
-  --color-ink-300: #aab6cd;
-  --color-ink-400: #74839f;
-  --color-ink-500: #4d5b78;
-  --color-ink-600: #36425d;
-  --color-ink-700: #253047;
-  --color-ink-800: #171f34;
-  --color-ink-900: #0b1226;
-  --color-ink-950: #060a18;
+  /* Deep Navy Neutrals */
+  --color-ink-50: #f8fafc;
+  --color-ink-100: #f1f5f9;
+  --color-ink-200: #e2e8f0;
+  --color-ink-300: #cbd5e1;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #64748b;
+  --color-ink-600: #475569;
+  --color-ink-700: #334155;
+  --color-ink-800: #1e293b;
+  --color-ink-900: #0f172a;
+  --color-ink-950: #020617;
+
+  /* Specific Deep Navy for Corporate Tech */
+  --color-navy-700: #132742;
+  --color-navy-800: #0d1e35;
+  --color-navy-900: #0b192c;
+  --color-navy-950: #061120;
 
   /* Shape */
+  --radius-3xl: 1.5rem;
   --radius-4xl: 2rem;
   --radius-5xl: 2.5rem;
 
   /* Elevation */
-  --shadow-soft: 0 1px 2px rgb(6 10 24 / 0.04), 0 8px 24px -14px rgb(6 10 24 / 0.16);
-  --shadow-card: 0 1px 2px rgb(6 10 24 / 0.05), 0 24px 48px -28px rgb(6 10 24 / 0.28);
-  --shadow-glow: 0 24px 60px -24px rgb(79 70 229 / 0.5);
+  --shadow-soft: 0 2px 8px -2px rgba(11, 25, 44, 0.06), 0 8px 24px -10px rgba(11, 25, 44, 0.08);
+  --shadow-card: 0 4px 20px -4px rgba(11, 25, 44, 0.07), 0 16px 36px -12px rgba(11, 25, 44, 0.12);
+  --shadow-glow: 0 16px 40px -12px rgba(37, 99, 235, 0.4);
+  --shadow-gold: 0 12px 32px -8px rgba(245, 158, 11, 0.45);
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -73,24 +86,24 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-14px);
+    transform: translateY(-12px);
   }
 }
 
 @keyframes pulse-soft {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.4;
   }
   50% {
-    opacity: 0.85;
+    opacity: 0.8;
   }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -119,12 +132,12 @@
   }
 
   ::selection {
-    background-color: var(--color-brand-200);
+    background-color: var(--color-gold-200);
     color: var(--color-ink-950);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-500);
+    outline: 2px solid var(--color-gold-500);
     outline-offset: 3px;
   }
 }
@@ -132,10 +145,23 @@
 /* Brand gradient text used for emphasis in headings. */
 .text-gradient {
   background-image: linear-gradient(
-    100deg,
-    var(--color-brand-600) 0%,
-    var(--color-brand-400) 45%,
-    var(--color-accent-500) 100%
+    135deg,
+    #1d4ed8 0%,
+    #2563eb 50%,
+    #0284c7 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gold headline gradient */
+.text-gradient-gold {
+  background-image: linear-gradient(
+    135deg,
+    #fbbf24 0%,
+    #f59e0b 60%,
+    #d97706 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -145,9 +171,10 @@
 /* Brand gradient text tuned for dark surfaces. */
 .text-gradient-light {
   background-image: linear-gradient(
-    100deg,
-    var(--color-brand-300) 0%,
-    var(--color-accent-300) 100%
+    135deg,
+    #93c5fd 0%,
+    #60a5fa 50%,
+    #fde68a 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -158,27 +185,27 @@
 .bg-grid {
   background-image: linear-gradient(
       to right,
-      rgb(11 18 38 / 0.055) 1px,
+      rgba(11, 25, 44, 0.05) 1px,
       transparent 1px
     ),
-    linear-gradient(to bottom, rgb(11 18 38 / 0.055) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to bottom, rgba(11, 25, 44, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 /* Blueprint grid that reads on dark surfaces. */
 .bg-grid-invert {
   background-image: linear-gradient(
       to right,
-      rgb(255 255 255 / 0.06) 1px,
+      rgba(255, 255, 255, 0.05) 1px,
       transparent 1px
     ),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 .mask-fade-bottom {
-  -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

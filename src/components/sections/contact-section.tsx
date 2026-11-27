@@ -1,130 +1,118 @@
-import { ArrowRight, Mail, MapPin, MessageSquare, Phone, Rocket } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, Sparkles } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { DarEsSalaamMap } from "@/components/ui/dar-es-salaam-map";
+import { HomepageContactForm } from "@/components/ui/homepage-contact-form";
 import { Section } from "@/components/ui/section";
 import { siteConfig } from "@/config/site";
 
-const mailto = `mailto:${siteConfig.contact.email}`;
-const projectMailto = `${mailto}?subject=${encodeURIComponent(
-  "Project enquiry for Smarter Solution",
-)}`;
+const contactCards = [
+  {
+    icon: Phone,
+    title: "Call Us Anytime",
+    value: siteConfig.contact.phone,
+    href: `tel:${siteConfig.contact.phone}`,
+    action: "Call directly",
+  },
+  {
+    icon: Mail,
+    title: "Send Us an Email",
+    value: siteConfig.contact.email,
+    href: `mailto:${siteConfig.contact.email}`,
+    action: "Send email",
+  },
+  {
+    icon: MapPin,
+    title: "Our Location",
+    value: siteConfig.contact.location,
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Dar es Salaam, Tanzania")}`,
+    action: "View location",
+  },
+  {
+    icon: Clock,
+    title: "Working Hours",
+    value: siteConfig.contact.hours ?? "Mon – Fri: 8:00 AM – 5:00 PM",
+    href: undefined,
+    action: "Business hours",
+  },
+];
 
 export function ContactSection() {
   return (
-    <Section
-      id="contact"
-      className="overflow-hidden border-t border-white/5 bg-gradient-to-br from-ink-950 via-ink-900 to-ink-950 scroll-mt-24"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid-invert opacity-40"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 size-[60rem] -translate-x-1/2 rounded-full bg-brand-600/20 blur-[180px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -right-40 size-[30rem] rounded-full bg-accent-500/15 blur-[140px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -right-20 size-40 rounded-full bg-brand-500/10 blur-3xl"
-      />
-
-      <Container className="relative">
+    <Section id="contact" className="bg-slate-50/70 py-20 scroll-mt-24 sm:py-28">
+      <Container>
+        {/* Section Header */}
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <Badge tone="dark" dot>
-            Start a conversation
-          </Badge>
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1 text-xs font-semibold tracking-wider uppercase text-gold-700">
+            <Sparkles className="size-3 text-gold-600" />
+            <span>Contact Us</span>
+          </div>
 
-          <h2 className="mt-6 text-4xl leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.25rem]">
-            Have an Idea?{" "}
-            <br className="hidden sm:block" />
-            Let&apos;s Build Something{" "}
-            <span className="text-gradient-light">Smarter.</span>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl lg:text-5xl">
+            Get In Touch
           </h2>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-300 sm:text-lg">
-            Tell us about your business, your goals and the problem you want
-            solved. We will come back with a clear, practical next step.
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            We&apos;d love to hear from you. Reach out to us for any software inquiries,
+            technology advisory, partnerships, or support.
           </p>
+        </div>
 
-          <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Button
-              href={projectMailto}
-              size="lg"
-              className="w-full sm:w-auto group"
-            >
-              <Rocket className="size-4 mr-1" aria-hidden="true" />
-              Start a Project
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </Button>
-            <Button
-              href={mailto}
-              variant="outlineLight"
-              size="lg"
-              className="w-full sm:w-auto group"
-            >
-              Contact Us
-              <Mail className="size-4 transition-colors duration-300 group-hover:text-brand-300" aria-hidden="true" />
-            </Button>
+        {/* Split Grid: Left Information & Map, Right Contact Form */}
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+          {/* Left Column: Contact Cards + Map */}
+          <div className="flex flex-col gap-6">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {contactCards.map((card) => {
+                const Icon = card.icon;
+                const CardWrapper = card.href ? "a" : "div";
+
+                return (
+                  <CardWrapper
+                    key={card.title}
+                    href={card.href}
+                    target={card.href?.startsWith("http") ? "_blank" : undefined}
+                    rel={card.href?.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="group flex items-start gap-4 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-card"
+                  >
+                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-blue-50 text-brand-600 ring-1 ring-blue-100 transition-colors duration-300 group-hover:bg-brand-600 group-hover:text-white">
+                      <Icon className="size-5.5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-slate-400">{card.title}</p>
+                      <p className="mt-1 text-sm font-bold text-navy-950 group-hover:text-brand-600 transition-colors truncate">
+                        {card.value}
+                      </p>
+                    </div>
+                  </CardWrapper>
+                );
+              })}
+            </div>
+
+            {/* Real Workplace Environment Photo */}
+            <div className="relative aspect-[16/7] overflow-hidden rounded-3xl border border-slate-200/80 bg-navy-950 shadow-soft">
+              <img
+                src="/images/contact-office.jpg"
+                alt="Modern corporate office and technology consulting environment at Smarters Solution"
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/20 to-transparent pointer-events-none" />
+              <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-xl bg-navy-900/90 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md border border-white/10">
+                <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Executive Office &amp; Engineering Center • Dar es Salaam</span>
+              </div>
+            </div>
+
+            {/* Dar es Salaam Location Map */}
+            <div className="mt-1">
+              <DarEsSalaamMap />
+            </div>
           </div>
 
-          <div className="mt-8 flex flex-col items-center gap-3 text-sm text-ink-400 sm:flex-row sm:gap-6">
-            <a
-              href={mailto}
-              className="inline-flex items-center gap-2 text-ink-300 transition-colors hover:text-white hover:text-brand-300"
-            >
-              <div className="relative grid size-5.5 place-items-center rounded-full border border-white/10 bg-white/5 p-1">
-                <Mail className="size-2.5 text-brand-300" aria-hidden="true" />
-              </div>
-              {siteConfig.contact.email}
-            </a>
-            {siteConfig.contact.phone && (
-              <a
-                href={`tel:${siteConfig.contact.phone}`}
-                className="inline-flex items-center gap-2 text-ink-300 transition-colors hover:text-white hover:text-brand-300"
-              >
-                <div className="relative grid size-5.5 place-items-center rounded-full border border-white/10 bg-white/5 p-1">
-                  <Phone className="size-2.5 text-brand-300" aria-hidden="true" />
-                </div>
-                {siteConfig.contact.phone}
-              </a>
-            )}
-            {siteConfig.contact.whatsapp && (
-              <a
-                href={`https://wa.me/${siteConfig.contact.whatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-ink-300 transition-colors hover:text-white hover:text-brand-300"
-              >
-                <div className="relative grid size-5.5 place-items-center rounded-full border border-white/10 bg-white/5 p-1">
-                  <MessageSquare className="size-2.5 text-brand-300" aria-hidden="true" />
-                </div>
-                WhatsApp
-              </a>
-            )}
-            <span className="inline-flex items-center gap-2 text-ink-300">
-              <div className="relative grid size-5.5 place-items-center rounded-full border border-white/10 bg-white/5 p-1">
-                <MapPin className="size-2.5 text-brand-300" aria-hidden="true" />
-              </div>
-              {siteConfig.contact.location}
-            </span>
-          </div>
-
-          {/* Trust indicators */}
-          <div className="mt-8 flex flex-wrap justify-center gap-3 text-xs text-ink-500">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
-              <span className="relative grid size-1.5 place-items-center rounded-full bg-emerald-400" />
-              Available for new projects
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
-              <span className="relative grid size-1.5 place-items-center rounded-full bg-accent-400" />
-              One business day response
-            </span>
+          {/* Right Column: Contact Form */}
+          <div>
+            <HomepageContactForm />
           </div>
         </div>
       </Container>

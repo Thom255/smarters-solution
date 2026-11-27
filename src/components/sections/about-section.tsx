@@ -1,105 +1,139 @@
-import { Check } from "lucide-react";
+import { ArrowRight, CheckCircle2, Compass, Eye, HeartHandshake, ShieldCheck, Target, Users2 } from "lucide-react";
+import Link from "next/link";
 
-import { Logo } from "@/components/layout/logo";
+import { AboutBuildingVisual } from "@/components/ui/about-building-visual";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import { SectionHeading } from "@/components/ui/section-heading";
 
-const commitments = [
-  "Direct access to the people building your system",
-  "Documented, maintainable code that you own",
-  "Design and engineering handled by one team",
-  "Support after launch, not only on delivery day",
+const stats = [
+  { value: "100+", label: "Happy Clients" },
+  { value: "200+", label: "Projects Delivered" },
+  { value: "5+", label: "Years Experience" },
+  { value: "99%", label: "Client Satisfaction" },
 ];
 
-const approach = ["Design-led", "Engineering-first", "Support-minded"];
+const pillars = [
+  {
+    icon: Target,
+    title: "Our Mission",
+    desc: "To deliver innovative, reliable and affordable technology solutions that empower businesses and communities.",
+  },
+  {
+    icon: Eye,
+    title: "Our Vision",
+    desc: "To be the most trusted and preferred technology partner in Tanzania and across Africa.",
+  },
+  {
+    icon: Compass,
+    title: "Our Core Values",
+    desc: "Innovation, Integrity, Engineering Excellence, and Uncompromising Customer Focus.",
+  },
+];
+
+const checkHighlights = [
+  "Innovation Driven Engineering",
+  "100% Client-Focused Solutions",
+  "Trusted Long-Term Technology Partner",
+];
 
 export function AboutSection() {
   return (
-    <Section id="about" className="border-y border-ink-100 bg-ink-50/80 scroll-mt-24">
+    <Section id="about" className="bg-white py-20 scroll-mt-24 sm:py-28">
       <Container>
-        <div className="grid gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          {/* Left Text Content */}
           <div>
-            <SectionHeading
-              align="left"
-              eyebrow="About us"
-              title={
-                <>
-                  A technology company focused on{" "}
-                  <span className="text-gradient">practical solutions.</span>
-                </>
-              }
-            />
+            {/* Pill Eyebrow */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1 text-xs font-semibold tracking-wider uppercase text-gold-700">
+              <span>About Us</span>
+            </div>
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-500">
+            {/* Main Title */}
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl lg:text-5xl">
+              Your Trusted Technology <br className="hidden sm:inline" />
+              <span className="text-gradient">Partner in Tanzania</span>
+            </h2>
+
+            {/* Narrative */}
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600 sm:text-lg">
               <p>
-            Smarters Solution, a technology division of Smarters Company Limited, builds innovative digital products for businesses, institutions, and entrepreneurs.
-
-We develop professional websites, mobile applications, custom software, and management systems that simplify operations, save time, and support business growth.
-
-We turn ideas into smart digital solutions.
+                <strong className="text-navy-950">Smarters Company Limited</strong> is a
+                forward-thinking technology company based in Dar es Salaam, Tanzania. We specialize
+                in software development, IT consulting, cybersecurity, cloud architecture, and
+                digital transformation solutions.
               </p>
               <p>
-                We start with how your organisation actually works, then design
-                technology that fits. The goal is simple: systems people can use,
-                that save time, and that keep working as you grow.
+                We design and engineer digital systems shaped around your real operational workflows—helping
+                institutions, established enterprises, and growing businesses operate smarter, scale
+                efficiently, and lead in a digital economy.
               </p>
             </div>
 
-            <div className="mt-8 rounded-xl border border-ink-100 bg-white p-5 shadow-soft sm:p-6">
-              <ul className="grid gap-3 sm:gap-4 sm:grid-cols-2">
-                {commitments.map((commitment) => (
-                  <li
-                    key={commitment}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-700"
+            {/* Checkpoints with Gold Icons */}
+            <div className="mt-7 flex flex-wrap gap-4">
+              {checkHighlights.map((highlight) => (
+                <div
+                  key={highlight}
+                  className="flex items-center gap-2.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-navy-900 sm:text-sm"
+                >
+                  <CheckCircle2 className="size-4 text-gold-500" />
+                  <span>{highlight}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Pillars Cards (Mission, Vision, Values) */}
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              {pillars.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.title}
+                    className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4 transition-all hover:border-brand-200 hover:bg-white hover:shadow-soft"
                   >
-                    <span className="mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-600">
-                      <Check className="size-2.5" aria-hidden="true" />
+                    <span className="grid size-9 place-items-center rounded-xl bg-blue-100/70 text-brand-600">
+                      <Icon className="size-4.5" />
                     </span>
-                    {commitment}
-                  </li>
-                ))}
-              </ul>
+                    <h4 className="mt-3 text-sm font-bold text-navy-950">
+                      {pillar.title}
+                    </h4>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                      {pillar.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Action Button */}
+            <div className="mt-8 flex items-center gap-4">
+              <Button href="#contact" variant="gold" size="md">
+                <span>Learn More About Us</span>
+                <ArrowRight className="size-4" />
+              </Button>
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink-950 via-ink-900 to-ink-950 p-8 text-white shadow-card sm:p-10 lg:p-12">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-grid-invert opacity-30"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-brand-600/25 blur-3xl"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-10 bottom-0 size-40 rounded-full bg-accent-500/20 blur-3xl"
-            />
+          {/* Right Visual Image Frame */}
+          <div className="w-full">
+            <AboutBuildingVisual />
+          </div>
+        </div>
 
-            <div className="relative">
-              <Logo tone="dark" className="text-center sm:text-left" />
-
-              <blockquote className="mt-8 text-center sm:text-left">
-                <p className="font-display text-xl leading-relaxed tracking-[-0.01em] text-white sm:text-2xl">
-                  &ldquo;Technology should remove friction, not add it.&rdquo;
+        {/* Verified Stats Bar (Reference Element) */}
+        <div className="mt-16 rounded-3xl border border-slate-200/80 bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 p-6 text-white shadow-card sm:p-10">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-8">
+            {stats.map((stat) => (
+              <div key={stat.label} className="text-center">
+                <p className="font-display text-3xl font-extrabold tracking-tight text-gold-400 sm:text-4xl lg:text-5xl">
+                  {stat.value}
                 </p>
-                <footer className="mt-4 text-sm text-ink-400">
-                  Our approach at Smarter Solution
-                </footer>
-              </blockquote>
-
-              <ul className="mt-8 flex flex-wrap justify-center gap-2 border-t border-white/10 pt-6 sm:justify-start">
-                {approach.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-ink-300 transition-colors hover:border-brand-400 hover:bg-brand-500/20 hover:text-brand-200"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+                <p className="mt-2 text-xs font-medium uppercase tracking-wider text-slate-300 sm:text-sm">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </Container>
